@@ -1,0 +1,29 @@
+setting,value
+best_model,Logistic Regression (tuned)
+threshold,0.4746
+target_recall,0.7
+random_state,42
+test_size,0.2
+cv_folds,5
+snapshot_date,2024-12-31
+categorical_features,"gender, country, segment, age_group, tenure_bucket"
+numeric_features,"age, tenure_days, email_opt_in, has_app, recency_days, frequency, monetary, avg_order_value, n_orders_all, refund_rate, cancel_rate, avg_quantity, avg_discount, n_categories, days_since_first_order, orders_per_month, n_sessions, avg_duration, avg_pages, total_cart_adds, conversion_rate, bounce_rate, mobile_share, days_since_last_session, sessions_per_order, n_reviews, avg_rating_given, RFM_score"
+param_C,0.1
+param_class_weight,balanced
+param_dual,False
+param_fit_intercept,True
+param_intercept_scaling,1
+param_l1_ratio,0.0
+param_max_iter,2000
+param_n_jobs,
+param_penalty,l1
+param_random_state,
+param_solver,liblinear
+param_tol,0.0001
+param_verbose,0
+param_warm_start,False
+test_roc_auc,0.684
+test_pr_auc,0.301
+test_recall,0.611
+test_precision,0.259
+test_f1,0.364

@@ -1,0 +1,51 @@
+table,variable,type,pandas dtype,unit,allowed values / range,missing %,description
+customers,customer_id,identifier,str,-,"10,000 unique values",0.0,Unique customer ID (primary key)
+customers,signup_date,datetime,str,date,2020-01-01 to 2024-12-30,0.0,Date the account was created
+customers,age,numeric,int64,years,18 to 75,0.0,Customer age
+customers,gender,categorical,str,-,"F, M, Non-binary, Prefer not to say",0.0,Self-reported gender (sensitive attribute)
+customers,country,categorical,str,ISO-2,"AU, BR, CA, DE, FR, IN, JP, MX, UK, US",0.0,Country code
+customers,segment,categorical,str,-,"Budget Shopper, Occasional Visitor, Premium, Regular, VIP",0.0,Value segment assigned by the business
+customers,is_churned,binary,int64,flag,0 / 1,0.0,TARGET: 1 = customer churned
+customers,lifetime_value,numeric,float64,USD,71.21 to 9353.25,0.0,Estimated customer lifetime value (segment-based estimate)
+customers,email_opt_in,binary,int64,flag,0 / 1,0.0,Subscribed to marketing email
+customers,has_app,binary,int64,flag,0 / 1,0.0,Has installed the mobile app
+products,product_id,identifier,str,-,"1,000 unique values",0.0,Unique product ID (primary key)
+products,product_name,categorical,str,-,"1,000 unique values",0.0,Product name
+products,category,categorical,str,-,"Automotive, Beauty, Books, Clothing, Electronics, Food & Grocery, Health, Home & Garden, Jewelry, Music, Office Supplies, Pet Supplies, Software, Sports, Toys",0.0,Product category
+products,brand,categorical,str,-,20 unique values,0.0,Brand
+products,price,numeric,float64,USD,3.71 to 520.45,0.0,List price before discount
+products,avg_rating,numeric,float64,1-5 stars,1.3 to 5,0.0,Average star rating
+products,num_ratings,numeric,int64,count,0 to 499,0.0,Number of ratings
+products,stock_quantity,numeric,int64,units,1 to 999,0.0,Units in stock
+products,discount_pct,numeric,int64,%,0 to 50,0.0,Current discount
+products,is_featured,binary,int64,flag,0 / 1,0.0,Featured on the storefront
+products,weight_kg,numeric,float64,kg,0.05 to 50,0.0,Shipping weight
+transactions,transaction_id,identifier,str,-,"120,000 unique values",0.0,Unique order line ID (primary key)
+transactions,customer_id,identifier,str,-,"9,941 unique values",0.0,Buyer (FK to customers)
+transactions,product_id,identifier,str,-,"1,000 unique values",0.0,Product bought (FK to products)
+transactions,transaction_date,datetime,str,datetime,2023-01-01 00:23:39 to 2024-12-30 23:59:05,0.0,Order timestamp
+transactions,quantity,numeric,int64,units,1 to 19,0.0,Units ordered
+transactions,unit_price,numeric,float64,USD,2.68 to 520.45,0.0,Price paid per unit = price x (1 - discount/100)
+transactions,total_amount,numeric,float64,USD,2.68 to 6540.69,0.0,quantity x unit_price
+transactions,discount_applied,numeric,int64,%,0 to 50,0.0,Discount applied to this order
+transactions,status,categorical,str,-,"cancelled, completed, pending, refunded",0.0,Order status
+transactions,payment_method,categorical,str,-,"apple_pay, bank_transfer, credit_card, debit_card, google_pay, paypal",0.0,Payment method
+transactions,shipping_cost,numeric,float64,USD,0 to 9.99,0.0,Shipping charged
+sessions,session_id,identifier,str,-,"80,000 unique values",0.0,Unique browsing session ID (primary key)
+sessions,customer_id,identifier,str,-,"9,824 unique values",0.0,Visitor (FK to customers)
+sessions,session_date,datetime,str,datetime,2023-01-01 00:24:50 to 2024-12-30 23:43:52,0.0,Session start timestamp
+sessions,device,categorical,str,-,"desktop, mobile, tablet",0.0,Device type
+sessions,channel,categorical,str,-,"direct, email, organic, paid_search, referral, social",0.0,Traffic source
+sessions,duration_seconds,numeric,int64,seconds,10 to 6408,0.0,Session length
+sessions,pages_viewed,numeric,int64,count,1 to 142,0.0,Pages viewed in the session
+sessions,converted,binary,int64,flag,0 / 1,0.0,Session ended in a purchase
+sessions,bounced,binary,int64,flag,0 / 1,0.0,Visitor left immediately
+sessions,cart_additions,numeric,int64,count,0 to 5,0.0,Items added to cart
+reviews,review_id,identifier,str,-,"25,000 unique values",0.0,Unique review ID (primary key)
+reviews,customer_id,identifier,str,-,"9,174 unique values",0.0,Reviewer (FK to customers)
+reviews,product_id,identifier,str,-,"1,000 unique values",0.0,Reviewed product (FK to products)
+reviews,review_date,datetime,str,date,2023-01-01 to 2024-12-30,0.0,Review date
+reviews,rating,numeric,int64,1-5 stars,1 to 5,0.0,Star rating given
+reviews,review_text,categorical,str,-,"Amazing value for the price., Average quality, meets expectations., Broke after a week of use., Decent product for the price., Disappointed with the quality., Excellent quality, fast shipping., Fine for basic use., Great product! Highly recommend., It is okay, nothing special., Love it! Exactly what I needed., Not as described. Returning it., Not bad, not great., Perfect. Will buy again., Terrible experience. Avoid., Would not recommend. Poor value.",0.0,Review text (15 template phrases)
+reviews,helpful_votes,numeric,int64,count,0 to 49,0.0,Helpful votes received
+reviews,verified_purchase,binary,int64,flag,0 / 1,0.0,Marked as verified purchase

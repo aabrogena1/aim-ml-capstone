@@ -1,0 +1,12 @@
+step,table,rows_affected,action
+3,reviews,38,dropped repeat reviews of same product by same customer (kept latest)
+4,transactions,4547,recomputed total_amount = quantity * unit_price (rounding drift of a few cents)
+4,transactions,11027,dropped transactions dated before customer signup
+4,sessions,7294,dropped sessions dated before customer signup
+4,reviews,3429,dropped reviews dated before customer signup
+4,sessions,594,set bounced=False where session also converted
+4,transactions,8987,set shipping_cost=0 for cancelled orders
+4,products,3,avg_rating set to NaN where num_ratings == 0
+5,products,1,replaced weight_kg 50kg outlier with category median
+5,sessions,62,capped duration_seconds at 3600 (1 hour)
+5,transactions/customers,0,added *_capped columns at 99th percentile (originals kept)

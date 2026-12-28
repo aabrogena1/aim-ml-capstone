@@ -1,0 +1,10 @@
+,0
+Customers / churn rate,"10,000 / 16.9%"
+Rows across 5 tables,"214,212 (after cleaning)"
+Features engineered,33
+Best model,Logistic Regression (tuned)
+Test ROC-AUC / PR-AUC,0.684 / 0.301
+Threshold / recall / precision,0.47 / 67% / 25%
+Segment-only ROC-AUC (ceiling check),0.686
+Best campaign net benefit (test set),"$6,033"
+Figures saved in,reports/figures/
