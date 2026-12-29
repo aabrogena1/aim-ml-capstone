@@ -30,25 +30,9 @@ One limitation: the data is synthetic, and churn in it depends almost only on se
 ```bash
 git clone https://github.com/aabrogena1/aim-ml-capstone.git
 cd aim-ml-capstone
-pip install -r requirements.txt
-```
+Then open `notebook/Alvin_Aldrich_Abrogena_Capstone_Notebook.ipynb` in Jupyter and click Run All
 
-Then either open `notebooks/capstone_churn.ipynb` in Jupyter and click Run All, or run:
-
-```bash
-python src/churn_pipeline.py
 ```
 
 It takes about a minute and a half. I used `random_state = 42` everywhere, so you should get the same numbers.
 
-To use the saved model without retraining:
-
-```python
-import pickle
-with open("models/final_churn_model.pkl", "rb") as f:
-    model = pickle.load(f)
-```
-
-## Data license
-
-The dataset was made by Lorenzo Scaturchio and is shared under GPL-3.0 (see `data/raw/DATASET_README.md`).
