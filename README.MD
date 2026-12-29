@@ -18,12 +18,11 @@ One limitation: the data is synthetic, and churn in it depends almost only on se
 
 ## Folders
 
-- `data/raw/` – the original CSV files from Kaggle
-- `data/cleaned/` – the cleaned tables, cleaning log and data dictionary
-- `notebooks/` – the main notebook with all the steps and outputs
-- `src/` – the same code as a Python script
-- `models/` – the trained models and result tables
-- `reports/` – charts, slide decks, the final report and a short demo video
+- `src/` – the root folder
+- `notebook/` – the main notebook with all the steps and outputs. The notebook .ipynb is also here
+- `notebook/data/cleaned/` – the cleaned tables, cleaning log and data dictionary
+- `notebook/models` the trained models and result tables
+- `reports` – business and technical slide decks, the final report and a short demo video 
 
 ## How to run it
 
